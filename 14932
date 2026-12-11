@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>RED-OX | Gaming Services</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span>RED</span>-OX</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+    <nav id="nav">
+      <a href="#services">Services</a>
+      <a href="#wallet">Wallet</a>
+      <a href="#orders">My Orders</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">GAMING SERVICES • FAST • SIMPLE</div>
+      <h1>BOOST YOUR<br><span>GAME.</span></h1>
+      <p>Welcome to RED-OX. Choose a service and place your order.</p>
+      <a class="primary-btn" href="#services">Explore Services</a>
+      <div class="hero-mark">OX</div>
+    </section>
+
+    <section class="wallet panel" id="wallet">
+      <div>
+        <div class="muted">YOUR DEMO BALANCE</div>
+        <div class="balance"><span id="balance">0</span> <small>OX COINS</small></div>
+      </div>
+      <button class="outline-btn" id="addDemoCoins">＋ Add demo coins</button>
+      <p class="note">Demo only: this button does not collect real money.</p>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-heading">
+        <div><div class="eyebrow">CHOOSE YOUR BOOST</div><h2>Our Services</h2></div>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="tag">POPULAR</div><div class="icon">♥</div>
+          <h3>Like Service</h3><p>Gaming profile likes package.</p>
+          <label for="likePack">Select package</label>
+          <select id="likePack"><option value="99">Starter — 99 OX</option><option value="179">Pro — 179 OX</option></select>
+          <button class="buy-btn" data-service="Like Service" data-select="likePack">Order Now</button>
+        </article>
+        <article class="card">
+          <div class="icon">✦</div><h3>Craftland Followers</h3><p>Craftland followers package.</p>
+          <label for="craftPack">Select package</label>
+          <select id="craftPack"><option value="99">Starter — 99 OX</option><option value="179">Pro — 179 OX</option></select>
+          <button class="buy-btn" data-service="Craftland Followers" data-select="craftPack">Order Now</button>
+        </article>
+        <article class="card">
+          <div class="icon">⚡</div><h3>Guild Glory Boost</h3><p>Choose your guild glory package.</p>
+          <label for="gloryPack">Select package</label>
+          <select id="gloryPack"><option value="99">50K Glory — 99 OX</option><option value="179">100K Glory — 179 OX</option></select>
+          <button class="buy-btn" data-service="Guild Glory Boost" data-select="gloryPack">Order Now</button>
+        </article>
+      </div>
+    </section>
+
+    <section class="section panel orders" id="orders">
+      <div class="eyebrow">TRACK YOUR REQUESTS</div><h2>My Orders</h2>
+      <div id="orderList" class="empty">No orders yet. Choose a service to get started.</div>
+    </section>
+  </main>
+
+  <footer>© <span id="year"></span> RED-OX. All rights reserved.</footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+const balanceEl=document.getElementById('balance');
+let balance=Number(localStorage.getItem('redox_balance')||0);
+let orders=JSON.parse(localStorage.getItem('redox_orders')||'[]');
+function render(){balanceEl.textContent=balance;const box=document.getElementById('orderList');box.innerHTML='';if(!orders.length){box.className='empty';box.textContent='No orders yet. Choose a service to get started.';return;}box.className='';orders.slice().reverse().forEach(o=>{const row=document.createElement('div');row.className='order-row';const left=document.createElement('span');left.textContent=o.name+' — '+o.price+' OX';const right=document.createElement('span');right.className='status';right.textContent='Demo order';row.append(left,right);box.append(row);});}
+function save(){localStorage.setItem('redox_balance',balance);localStorage.setItem('redox_orders',JSON.stringify(orders));render();}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+document.getElementById('addDemoCoins').addEventListener('click',()=>{balance+=500;save();toast('500 demo OX coins added. No payment was taken.');});
+document.querySelectorAll('.buy-btn').forEach(btn=>btn.addEventListener('click',()=>{const price=Number(document.getElementById(btn.dataset.select).value);if(balance<price){toast('Not enough demo OX coins. Add demo coins first.');return;}balance-=price;orders.push({name:btn.dataset.service,price,date:Date.now()});save();toast('Demo order placed successfully.');}));
+document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
+document.getElementById('year').textContent=new Date().getFullYear();render();
